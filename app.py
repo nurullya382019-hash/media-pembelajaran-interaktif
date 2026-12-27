@@ -6,6 +6,58 @@ if "page" not in st.session_state:st.session_state.page=0
 def go(i):
  st.session_state.page=max(0,min(9,i));st.rerun()
 n=st.session_state.page
+st.markdown("""
+<style>
+
+/* Warna tulisan utama */
+.stApp p,
+.stApp label,
+.stApp li,
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #193A5C;
+}
+
+/* Kartu materi */
+[data-testid="stExpander"] {
+    background-color: #FFFDF8 !important;
+    border: 2px solid #138A86 !important;
+    border-radius: 14px !important;
+}
+
+/* Tulisan dalam kartu */
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] label,
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+    color: #193A5C !important;
+}
+
+/* Bagian isi kartu */
+[data-testid="stExpanderDetails"] {
+    background-color: #FFFDF8 !important;
+    color: #193A5C !important;
+}
+
+/* Tombol interaktif */
+.stButton button {
+    background-color: #138A86 !important;
+    color: #FFFFFF !important;
+    border-radius: 12px !important;
+}
+
+.stButton button p {
+    color: #FFFFFF !important;
+}
+
+/* Kotak informasi */
+[data-testid="stAlert"] p {
+    color: #193A5C !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 st.markdown("<style>.stApp{background:"+colors[n]+"}.block-container{max-width:900px;padding-top:2rem}.stButton button{background:#138a86;color:white;border-radius:13px;min-height:46px;font-weight:bold}.stButton button:hover{background:#0e6c68;color:white}[data-testid=stExpander]{background:#fffdf8;border-radius:15px}[data-testid=stSidebar]{background:#f2f8f9}</style>",unsafe_allow_html=True)
 st.markdown("<div style='background:#ffffffed;border-radius:18px;padding:22px;color:#193a5c;box-shadow:0 5px 0 #193a5c22'><small><b>BAHASA INDONESIA • KELAS IV FASE B • "+str(n+1)+"/10</b></small><h1 style='color:#193a5c;margin:8px 0'>"+titles[n]+"</h1></div>",unsafe_allow_html=True)
 st.write("")
