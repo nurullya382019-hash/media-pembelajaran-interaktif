@@ -1,266 +1,535 @@
-import streamlit as st
-st.set_page_config(page_title="Ayo Ceritakan Kembali!",page_icon="📚",layout="centered")
-titles=["Ayo Ceritakan Kembali!","Tujuan Belajar","Mengenal Teks Narasi","Jenis Teks Narasi","Urutkan Langkah","Malin Kundang","Poin-Poin Penting","Latihan Mandiri","Tips Berbicara","Refleksi"]
-colors=["#193a5c","#fac49c","#9acdd9","#b8a5c9","#c7dba8","#dda3a3","#9db9d9","#5d93d5","#96d1d9","#ffd2aa"]
-if "page" not in st.session_state:st.session_state.page=0
-def go(i):
- st.session_state.page=max(0,min(9,i));st.rerun()
-n=st.session_state.page
-# Pengaturan warna khusus halaman sampul
-# PERBAIKAN WARNA KARTU DAN TEKS
-st.markdown("""
-<style>
-
-/* Kotak informasi */
-div[data-testid="stAlert"] {
-    background-color: #FFFFFF !important;
-    border: 2px solid #138A86 !important;
-    border-radius: 12px !important;
-}
-
-/* Tulisan dalam kotak informasi */
-div[data-testid="stAlert"] p,
-div[data-testid="stAlert"] strong,
-div[data-testid="stAlert"] li {
-    color: #193A5C !important;
-}
-
-/* Kartu materi */
-div[data-testid="stExpander"] {
-    background-color: #FFFDF8 !important;
-    border: 2px solid #138A86 !important;
-    border-radius: 14px !important;
-}
-
-/* Judul kartu */
-div[data-testid="stExpander"] summary,
-div[data-testid="stExpander"] summary *,
-div[data-testid="stExpander"] summary p {
-    color: #193A5C !important;
-}
-
-/* Isi kartu */
-div[data-testid="stExpanderDetails"],
-div[data-testid="stExpanderDetails"] p {
-    color: #193A5C !important;
-    background-color: #FFFDF8 !important;
-}
-
-/* Warna teks input */
-.stTextInput input,
-.stTextArea textarea {
-    color: #193A5C !important;
-    background-color: #FFFFFF !important;
-}
-
-/* Tulisan tombol */
-.stButton button,
-.stButton button p {
-    color: #FFFFFF !important;
-}
-
-</style>
-""", unsafe_allow_html=True)
-if n == 0:
-    st.markdown("""
-    <style>
-
-    /* Tulisan pada latar biru tua */
-    .stApp [data-testid="stMarkdownContainer"] h3,
-    .stApp [data-testid="stMarkdownContainer"] p {
-        color: #FFFFFF !important;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Ceritakan Kembali! — Bahasa Indonesia Kelas 4 Fase B</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --hl-waktu: #fef08a;
+      --hl-tokoh: #bfdbfe;
+      --hl-tempat: #bbf7d0;
+      --hl-kejadian: #fecdd3;
     }
 
-    /* Tulisan keterangan penyusun */
-    .stApp [data-testid="stCaptionContainer"] p {
-        color: #FFE6A7 !important;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
     }
 
-    /* Judul pada kartu putih */
-    .stApp [data-testid="stMarkdownContainer"] h1 {
-        color: #193A5C !important;
+    .deck {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
     }
 
-    /* Tulisan tombol */
-    .stButton button p {
-        color: #FFFFFF !important;
+    .slide {
+      display: none;
+      padding: 28px 32px 24px;
+      min-height: 540px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    </style>
-    """, unsafe_allow_html=True)
-st.markdown("""
-<style>
+    .slide.active { display: flex; }
 
-/* Warna tulisan utama */
-.stApp p,
-.stApp label,
-.stApp li,
-.stApp h1,
-.stApp h2,
-.stApp h3 {
-    color: #193A5C;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-transform: uppercase;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .counter {
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--primary-dark);
+    }
+
+    h2 {
+      margin: 4px 0 10px;
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      color: var(--primary-dark);
+    }
+
+    p { margin: 0 0 10px; line-height: 1.6; }
+
+    .hero {
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 28px;
+      background: radial-gradient(circle at top, #dbeafe 0%, #ffffff 68%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn.secondary { background: #e2e8f0; color: var(--text); }
+    .btn.secondary:hover { background: #cbd5e1; }
+    .btn.accent { background: var(--accent); color: #111827; }
+    .btn.accent:hover { background: #d97706; color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+    }
+
+    .card-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .card-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .card-btn.open { border-color: var(--primary); background: #eff6ff; }
+    .card-btn.done { border-color: var(--ok); background: var(--ok-bg); }
+    .card-btn.wrong { border-color: var(--warn); background: var(--warn-bg); }
+
+    .card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .reveal {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+      display: none;
+    }
+
+    .open .reveal, .done .reveal { display: block; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .story-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .hl { padding: 2px 4px; border-radius: 6px; transition: background 0.2s; }
+    .hl-waktu.on { background: var(--hl-waktu); font-weight: 700; }
+    .hl-tokoh.on { background: var(--hl-tokoh); font-weight: 700; }
+    .hl-tempat.on { background: var(--hl-tempat); font-weight: 700; }
+    .hl-kejadian.on { background: var(--hl-kejadian); font-weight: 700; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .note {
+      background: #fef9c3;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #422006;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .moral {
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide hero active" data-slide="1">
+      <span class="badge">Bahasa Indonesia • Kelas 4 Fase B</span>
+      <h1>Ayo Ceritakan Kembali!</h1>
+      <p style="font-size:1.1rem; color:#475569; margin-bottom:20px;">
+        Disusun Oleh: <strong>Almas Husna Choirunnisa</strong>
+      </p>
+      <button class="btn accent" onclick="goTo(2)">Mulai Belajar ▶</button>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div>
+        <div class="topbar"><span>Tujuan Belajar</span><span class="counter">2 / 10</span></div>
+        <h2>Apa yang Akan Kita Pelajari Hari Ini?</h2>
+        <div class="grid-2">
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Tujuan 1 (Klik)</span>
+            <span class="reveal">Memahami isi cerita yang dibaca atau didengar.</span>
+          </button>
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Tujuan 2 (Klik)</span>
+            <span class="reveal">Menggunakan kata-kata yang tepat dan menarik.</span>
+          </button>
+        </div>
+        <p class="note" style="margin-top:14px;">Klik tombol Tujuan 1 dan Tujuan 2 untuk membuka isi materi.</p>
+      </div>
+      <div class="footer">
+        <button class="btn secondary" onclick="prevSlide()">◀ Sebelumnya</button>
+        <button class="btn" onclick="nextSlide()">Berikutnya ▶</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="topbar"><span>Materi Inti</span><span class="counter">3 / 10</span></div>
+        <h2>Mengenal Teks Narasi</h2>
+        <p>Teks narasi adalah cerita yang menceritakan suatu peristiwa. Klik 5 unsur di bawah ini untuk melihat contohnya:</p>
+        <div class="grid-cards">
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Tokoh</span>
+            <span class="reveal">Pelaku yang mengalami peristiwa dalam cerita. Contoh: Malin Kundang dan Ibunya.</span>
+          </button>
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Waktu</span>
+            <span class="reveal">Kapan peristiwa dalam cerita terjadi. Contoh: Pada zaman dahulu.</span>
+          </button>
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Tempat</span>
+            <span class="reveal">Lokasi terjadinya cerita. Contoh: Desa Pesisir.</span>
+          </button>
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Peristiwa</span>
+            <span class="reveal">Kejadian penting yang dialami tokoh. Contoh: Malin merantau lalu tidak mengakui Ibunya.</span>
+          </button>
+          <button class="card-btn" onclick="this.classList.toggle('open')">
+            <span class="card-title">Alur Cerita</span>
+            <span class="reveal">Urutan kejadian dari awal, tengah, hingga akhir cerita.</span>
+          </button>
+        </div>
+        <p class="note" style="margin-top:14px;">Klik setiap kartu unsur teks narasi untuk membuka penjelasan dan contohnya.</p>
+      </div>
+      <div class="footer">
+        <button class="btn secondary" onclick="prevSlide()">◀ Sebelumnya</button>
+        <button class="btn" onclick="nextSlide()">Berikutnya ▶</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div>
+        <div class="topbar"><span>Kuis Cepat</span><span class="counter">4 / 10</span></div>
+        <h2>Jenis Teks Narasi</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card-btn open" style="cursor:default;">
+            <span class="card-title">Narasi Fiksi</span>
+            Dongeng, legenda, cerita rakyat.
+          </div>
+Use code with caution.
+Narasi Nonfiksi
+Cerita sejarah, biografi.
+
+Tebak Cepat: Kisah “Malin Kundang” termasuk jenis teks narasi apa?
+Narasi Fiksi
+Narasi Nonfiksi
+
+Minta siswa memilih tombol jawaban untuk melihat umpan balik.
+◀ Sebelumnya
+Berikutnya ▶
+Urutkan Langkah5 / 10
+Langkah-Langkah Menceritakan Kembali
+
+
+Langkah 3
+Catat poin-poin penting dalam teks.
+
+
+Langkah 1
+Baca dan dengarkan dengan cermat.
+
+
+Langkah 4
+Ceritakan kembali dengan runtut dan jelas.
+
+
+Langkah 2
+Pahami tokoh, tempat, waktu, dan kejadian utama.
+
+
+
+
+Ulangi Urutan
+Posisi kartu sengaja diacak: klik berurutan dari Langkah 1 sampai Langkah 4.
+◀ Sebelumnya
+Berikutnya ▶
+Contoh Teks Narasi6 / 10
+Malin Kundang
+
+Pada zaman dahulu, hiduplah seorang pemuda bernama
+Malin Kundang yang tinggal bersama
+Ibunya di
+Desa Pesisir. Karena ingin mengubah nasib, Malin pergi merantau ke kota.
+Bertahun-tahun kemudian, Ia menjadi kaya raya dan menikah dengan seorang wanita cantik. Namun ketika kembali ke desanya,
+Malin tidak mengakui Ibunya yang miskin dan tua. Sang Ibu yang terluka hatinya berdoa agar Malin diberi pelajaran.
+Doanya terkabul, dan Malin berubah menjadi batu setelah terkena kutukan.
+Hingga kini, batu itu dikenal sebagai Batu Malin Kundang.
+
+
+Sorot Waktu
+Sorot Tokoh
+Sorot Tempat
+Sorot Kejadian
+
+Klik tombol sorot di bawah teks untuk menampilkan kutipan unsur cerita.
+◀ Sebelumnya
+Berikutnya ▶
+Ringkasan Unsur7 / 10
+Poin-Poin Penting Teks
+
+
+Buka Tokoh Utama
+Malin dan Ibunya.
+
+
+Buka Tempat
+Desa Pesisir.
+
+
+Buka Waktu
+Zaman dahulu.
+
+
+Buka Kejadian Utama
+Anak durhaka berubah menjadi batu karena kutukan ibunya.
+
+Cerita ini mengajarkan pentingnya berbakti kepada orang tua.
+Ajak siswa menjawab secara lisan terlebih dahulu sebelum membuka tiap poin.
+◀ Sebelumnya
+Berikutnya ▶
+Latihan Mandiri8 / 10
+Latihan: Menceritakan Kembali
+Ceritakan kembali kisah “Malin Kundang” dengan menggunakan poin-poin yang telah dicatat.
+Lihat Contoh Jawaban
+
+Dulu, ada seorang anak bernama Malin yang pergi merantau. Ketika sudah kaya, ia lupa dengan Ibunya.
+Ketika Ibunya datang menemuinya, Malin marah dan mengusir Ibunya. Karena durhaka, Malin dikutuk oleh Ibunya menjadi batu.
+Klik tombol Lihat Contoh Jawaban setelah siswa mencoba bercerita.
+◀ Sebelumnya
+Berikutnya ▶
+Tips Berbicara9 / 10
+Jadilah Pencerita Hebat!
+Berikut ini tips-tips sederhana untuk membantu kalian menceritakan kembali dengan baik:
+☐ Tips 1
+Gunakan bahasa yang mudah dipahami.
+
+
+☐ Tips 2
+Utarakan dengan jelas dan lantang.
+
+
+☐ Tips 3
+Gunakan intonasi yang sesuai.
+
+Klik setiap tombol Tips untuk memberi tanda centang setelah siswa mempraktikkannya.
+◀ Sebelumnya
+Berikutnya ▶
+Refleksi Kelas10 / 10
+Refleksi
+
+
+Kartu 1
+Apa saja yang sudah kalian pelajari hari ini?
+
+
+Kartu 2
+Apa yang paling kalian sukai dari kegiatan hari ini?
+
+
+Kartu 3
+Bagian mana yang menurutmu paling sulit?
+
+
+Kartu 4
+Apa yang ingin kalian pelajari lagi tentang teks narasi?
+
+Minta siswa memilih satu nomor kartu misteri untuk menjawab pertanyaan refleksi.
+◀ Sebelumnya
+Kembali ke Awal ↺
+
+const slides = document.querySelectorAll(".slide");
+let current = 1;
+let nextExpectedStep = 1;
+function goTo(num) {
+if (num < 1 || num > slides.length) return;
+current = num;
+slides.forEach((s) => {
+s.classList.toggle("active", Number(s.dataset.slide) === current);
+});
+}
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+document.addEventListener("keydown", (e) => {
+if (e.key === "ArrowRight") nextSlide();
+if (e.key === "ArrowLeft") prevSlide();
+});
+function answerQuiz(isCorrect) {
+const box = document.getElementById("quizFeedback");
+box.className = "feedback show " + (isCorrect ? "ok" : "warn");
+box.textContent = isCorrect
+? "Benar! Malin Kundang adalah cerita rakyat/legenda, jadi termasuk narasi fiksi."
+: "Belum tepat, coba lagi! Narasi nonfiksi berisi kisah nyata seperti cerita sejarah dan biografi.";
+}
+function pickStep(btn) {
+const step = Number(btn.dataset.step);
+const box = document.getElementById("stepFeedback");
+if (btn.classList.contains("done")) return;
+if (step === nextExpectedStep) {
+btn.classList.remove("wrong");
+btn.classList.add("done");
+nextExpectedStep++;
+box.className = "feedback show ok";
+box.textContent =
+nextExpectedStep > 4
+? "Hebat! Semua langkah berhasil diurutkan dari Langkah 1 sampai Langkah 4."
+: Tepat! Itu Langkah ${step}. Lanjutkan ke Langkah ${nextExpectedStep}.;
+} else {
+btn.classList.add("wrong");
+setTimeout(() => btn.classList.remove("wrong"), 500);
+box.className = "feedback show warn";
+box.textContent = Belum urut. Cari dan klik Langkah ${nextExpectedStep} terlebih dahulu.;
+}
+}
+function resetSteps() {
+nextExpectedStep = 1;
+document.querySelectorAll("#stepGrid .card-btn").forEach((b) => {
+b.classList.remove("done", "wrong");
+});
+const box = document.getElementById("stepFeedback");
+box.className = "feedback";
+box.textContent = "";
+}
+function toggleHighlight(type, caption) {
+document.querySelectorAll(".hl-" + type).forEach((el) => {
+el.classList.toggle("on");
+});
+const box = document.getElementById("hlCaption");
+box.className = "feedback ok show";
+box.textContent = caption;
+}
+function toggleSample() {
+const el = document.getElementById("sampleAnswer");
+el.style.display = el.style.display === "none" ? "block" : "none";
+}
+function toggleTip(btn, label) {
+const checked = btn.classList.toggle("done");
+btn.querySelector(".card-title").textContent = (checked ? "✓ " : "☐ ") + label;
 }
 
-/* Kartu materi */
-[data-testid="stExpander"] {
-    background-color: #FFFDF8 !important;
-    border: 2px solid #138A86 !important;
-    border-radius: 14px !important;
-}
 
-/* Tulisan dalam kartu */
-[data-testid="stExpander"] p,
-[data-testid="stExpander"] label,
-[data-testid="stExpander"] summary,
-[data-testid="stExpander"] summary * {
-    color: #193A5C !important;
-}
 
-/* Bagian isi kartu */
-[data-testid="stExpanderDetails"] {
-    background-color: #FFFDF8 !important;
-    color: #193A5C !important;
-}
+### Cara Mengunggah ke GitHub Pages
 
-/* Tombol interaktif */
-.stButton button {
-    background-color: #138A86 !important;
-    color: #FFFFFF !important;
-    border-radius: 12px !important;
-}
+1. Buat repositori baru di GitHub (misalnya `ayo-ceritakan-kembali`) dengan visibilitas **Public**.
+2. Klik **Add file** → **Create new file**, beri nama `index.html`, tempel kode di atas, lalu klik **Commit changes**.
+3. Buka tab **Settings** → **Pages** pada repositori tersebut.
+4. Pada bagian **Build and deployment**, pilih **Source: Deploy from a branch**, pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
+5. Tunggu beberapa saat sampai tautan situs GitHub Pages muncul di bagian atas halaman **Pages**.
 
-.stButton button p {
-    color: #FFFFFF !important;
-}
-
-/* Kotak informasi */
-[data-testid="stAlert"] p {
-    color: #193A5C !important;
-}
-
-</style>
-""", unsafe_allow_html=True)
-st.markdown("<style>.stApp{background:"+colors[n]+"}.block-container{max-width:900px;padding-top:2rem}.stButton button{background:#138a86;color:white;border-radius:13px;min-height:46px;font-weight:bold}.stButton button:hover{background:#0e6c68;color:white}[data-testid=stExpander]{background:#fffdf8;border-radius:15px}[data-testid=stSidebar]{background:#f2f8f9}</style>",unsafe_allow_html=True)
-st.markdown("<div style='background:#ffffffed;border-radius:18px;padding:22px;color:#193a5c;box-shadow:0 5px 0 #193a5c22'><small><b>BAHASA INDONESIA • KELAS IV FASE B • "+str(n+1)+"/10</b></small><h1 style='color:#193a5c;margin:8px 0'>"+titles[n]+"</h1></div>",unsafe_allow_html=True)
-st.write("")
-with st.sidebar:
- st.header("📚 Menu Belajar")
- for i,t in enumerate(titles):
-  if st.button(str(i+1)+". "+t,key="menu"+str(i),use_container_width=True):go(i)
-   # PERBAIKAN WARNA KARTU DAN TEKS
-st.markdown("""
-<style>
-
-/* Kotak informasi */
-div[data-testid="stAlert"] {
-    background-color: #FFFFFF !important;
-    border: 2px solid #138A86 !important;
-    border-radius: 12px !important;
-}
-
-/* Tulisan dalam kotak informasi */
-div[data-testid="stAlert"] p,
-div[data-testid="stAlert"] strong,
-div[data-testid="stAlert"] li {
-    color: #193A5C !important;
-}
-
-/* Kartu materi */
-div[data-testid="stExpander"] {
-    background-color: #FFFDF8 !important;
-    border: 2px solid #138A86 !important;
-    border-radius: 14px !important;
-}
-
-/* Judul kartu */
-div[data-testid="stExpander"] summary,
-div[data-testid="stExpander"] summary *,
-div[data-testid="stExpander"] summary p {
-    color: #193A5C !important;
-}
-
-/* Isi kartu */
-div[data-testid="stExpanderDetails"],
-div[data-testid="stExpanderDetails"] p {
-    color: #193A5C !important;
-    background-color: #FFFDF8 !important;
-}
-
-/* Warna teks input */
-.stTextInput input,
-.stTextArea textarea {
-    color: #193A5C !important;
-    background-color: #FFFFFF !important;
-}
-
-/* Tulisan tombol */
-.stButton button,
-.stButton button p {
-    color: #FFFFFF !important;
-}
-
-</style>
-""", unsafe_allow_html=True)
-if n==0:
- st.subheader("🌟 Selamat datang, Pencerita Hebat!")
- st.write("Mari belajar memahami teks narasi dan menceritakan kembali cerita dengan runtut dan menarik.")
- st.caption("Disusun oleh: Almas Husna Choirunnisa")
- if st.button("🚀 Mulai Belajar"):go(1)
-elif n==1:
- for a,b in [("Tujuan 1","Memahami isi cerita yang dibaca atau didengar."),("Tujuan 2","Menggunakan kata-kata yang tepat dan menarik.")]:
-  with st.expander("🎯 "+a):st.info(b)
-elif n==2:
- st.info("Teks narasi adalah cerita yang menceritakan suatu peristiwa. Klik lima unsur berikut!")
- for a,b in [("Tokoh","Pelaku dalam cerita. Contoh: Malin Kundang dan Ibunya."),("Waktu","Kapan peristiwa terjadi. Contoh: Pada zaman dahulu."),("Tempat","Lokasi cerita. Contoh: Desa Pesisir."),("Peristiwa","Kejadian penting. Contoh: Malin merantau lalu tidak mengakui Ibunya."),("Alur Cerita","Urutan kejadian dari awal, tengah, hingga akhir.")]:
-  with st.expander("📖 "+a):st.write(b)
-elif n==3:
- a,b=st.columns(2)
- a.info("**Narasi Fiksi**: Dongeng, legenda, cerita rakyat.")
- b.info("**Narasi Nonfiksi**: Sejarah dan biografi.")
- st.subheader("🎯 Tebak Cepat!")
- st.write("Kisah Malin Kundang termasuk jenis teks narasi apa?")
- answer=st.radio("Pilih jawaban",["Narasi Fiksi","Narasi Nonfiksi"],index=None)
- if st.button("Periksa Jawaban"):
-  if answer is None:st.warning("Pilih jawaban terlebih dahulu.")
-  elif answer=="Narasi Fiksi":st.success("Benar! Malin Kundang merupakan legenda atau cerita rakyat.")
-  else:st.error("Belum tepat. Narasi nonfiksi adalah kisah nyata. Coba lagi!")
-elif n==4:
- st.write("Urutkan langkah dengan memilih nomor yang benar.")
- steps=["Baca dan dengarkan dengan cermat.","Pahami tokoh, tempat, waktu, dan kejadian utama.","Catat poin-poin penting dalam teks.","Ceritakan kembali dengan runtut dan jelas."]
- answers={}
- for i in [2,0,3,1]:answers[i]=st.selectbox(steps[i],["Pilih nomor",1,2,3,4],key="step"+str(i))
- if st.button("Periksa Urutan"):
-  if any(x=="Pilih nomor" for x in answers.values()):st.warning("Isi semua nomor terlebih dahulu.")
-  elif all(answers[i]==i+1 for i in range(4)):st.success("Hebat! Urutannya benar.")
-  else:st.error("Belum tepat. Coba lagi!")
-elif n==5:
- st.info("Pada zaman dahulu, hiduplah seorang pemuda bernama Malin Kundang yang tinggal bersama Ibunya di Desa Pesisir. Karena ingin mengubah nasib, Malin pergi merantau ke kota. Bertahun-tahun kemudian, ia menjadi kaya raya dan menikah dengan seorang wanita cantik. Namun ketika kembali ke desanya, Malin tidak mengakui Ibunya yang miskin dan tua. Sang Ibu yang terluka hatinya berdoa agar Malin diberi pelajaran. Doanya terkabul, dan Malin berubah menjadi batu setelah terkena kutukan. Hingga kini, batu itu dikenal sebagai Batu Malin Kundang.")
- for a,b in [("Waktu","Pada zaman dahulu"),("Tokoh","Malin Kundang dan Ibunya"),("Tempat","Desa Pesisir"),("Kejadian","Malin tidak mengakui Ibunya hingga berubah menjadi batu")]:
-  with st.expander("🔎 Sorot "+a):st.write(b)
-elif n==6:
- for a,b in [("Tokoh Utama","Malin dan Ibunya."),("Tempat","Desa Pesisir."),("Waktu","Zaman dahulu."),("Kejadian Utama","Anak durhaka berubah menjadi batu karena kutukan ibunya.")]:
-  with st.expander("Buka "+a):st.write(b)
- st.success("Pesan moral: Pentingnya berbakti kepada orang tua.")
-elif n==7:
- st.write("Ceritakan kembali kisah Malin Kundang dengan poin-poin yang telah dicatat.")
- st.text_area("✍️ Tuliskan ceritamu",height=180,key="story")
- with st.expander("Lihat Contoh Jawaban"):
-  st.write("Dulu, ada seorang anak bernama Malin yang pergi merantau. Ketika sudah kaya, ia lupa dengan Ibunya. Ketika Ibunya datang menemuinya, Malin marah dan mengusir Ibunya. Karena durhaka, Malin dikutuk oleh Ibunya menjadi batu.")
- st.caption("Jawaban hanya tersimpan selama sesi browser, belum dikirim ke guru.")
-elif n==8:
- st.write("Centang setelah mempraktikkan setiap tips.")
- tips=["Gunakan bahasa yang mudah dipahami.","Utarakan dengan jelas dan lantang.","Gunakan intonasi yang sesuai."]
- for i,t in enumerate(tips):st.checkbox("✅ "+t,key="tip"+str(i))
- count=sum(bool(st.session_state.get("tip"+str(i),False)) for i in range(3))
- st.progress(count/3,text=str(count)+" dari 3 tips dipraktikkan")
-else:
- questions=["Apa saja yang sudah kalian pelajari hari ini?","Apa yang paling kalian sukai dari kegiatan hari ini?","Bagian mana yang menurutmu paling sulit?","Apa yang ingin kalian pelajari lagi tentang teks narasi?"]
- for i,q in enumerate(questions):
-  with st.expander("💌 Kartu "+str(i+1)):st.text_area(q,key="ref"+str(i))
- if st.button("↺ Kembali ke Awal"):go(0)
-st.divider()
-a,b=st.columns(2)
-with a:
- if n>0 and st.button("◀ Sebelumnya"):go(n-1)
-with b:
- if n<9 and st.button("Berikutnya ▶"):go(n+1)
+<FollowUp>
+Kalau mau disesuaikan lagi, saya bisa:
+* Memecah kode menjadi file terpisah (**`index.html`**, **`style.css`**, **`script.js`**)
+* Menambahkan **README.md** untuk halaman utama repositori GitHub
+* Menambahkan **efek suara** saat tombol dan kuis diklik
+</FollowUp>
