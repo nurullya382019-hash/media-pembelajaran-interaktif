@@ -6,6 +6,34 @@ if "page" not in st.session_state:st.session_state.page=0
 def go(i):
  st.session_state.page=max(0,min(9,i));st.rerun()
 n=st.session_state.page
+# Pengaturan warna khusus halaman sampul
+if n == 0:
+    st.markdown("""
+    <style>
+
+    /* Tulisan pada latar biru tua */
+    .stApp [data-testid="stMarkdownContainer"] h3,
+    .stApp [data-testid="stMarkdownContainer"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* Tulisan keterangan penyusun */
+    .stApp [data-testid="stCaptionContainer"] p {
+        color: #FFE6A7 !important;
+    }
+
+    /* Judul pada kartu putih */
+    .stApp [data-testid="stMarkdownContainer"] h1 {
+        color: #193A5C !important;
+    }
+
+    /* Tulisan tombol */
+    .stButton button p {
+        color: #FFFFFF !important;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
 st.markdown("""
 <style>
 
