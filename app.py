@@ -7,6 +7,60 @@ def go(i):
  st.session_state.page=max(0,min(9,i));st.rerun()
 n=st.session_state.page
 # Pengaturan warna khusus halaman sampul
+# PERBAIKAN WARNA KARTU DAN TEKS
+st.markdown("""
+<style>
+
+/* Kotak informasi */
+div[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+    border: 2px solid #138A86 !important;
+    border-radius: 12px !important;
+}
+
+/* Tulisan dalam kotak informasi */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] strong,
+div[data-testid="stAlert"] li {
+    color: #193A5C !important;
+}
+
+/* Kartu materi */
+div[data-testid="stExpander"] {
+    background-color: #FFFDF8 !important;
+    border: 2px solid #138A86 !important;
+    border-radius: 14px !important;
+}
+
+/* Judul kartu */
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] summary p {
+    color: #193A5C !important;
+}
+
+/* Isi kartu */
+div[data-testid="stExpanderDetails"],
+div[data-testid="stExpanderDetails"] p {
+    color: #193A5C !important;
+    background-color: #FFFDF8 !important;
+}
+
+/* Warna teks input */
+.stTextInput input,
+.stTextArea textarea {
+    color: #193A5C !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Tulisan tombol */
+.stButton button,
+.stButton button p {
+    color: #FFFFFF !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 if n == 0:
     st.markdown("""
     <style>
@@ -93,6 +147,60 @@ with st.sidebar:
  st.header("📚 Menu Belajar")
  for i,t in enumerate(titles):
   if st.button(str(i+1)+". "+t,key="menu"+str(i),use_container_width=True):go(i)
+   # PERBAIKAN WARNA KARTU DAN TEKS
+st.markdown("""
+<style>
+
+/* Kotak informasi */
+div[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+    border: 2px solid #138A86 !important;
+    border-radius: 12px !important;
+}
+
+/* Tulisan dalam kotak informasi */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] strong,
+div[data-testid="stAlert"] li {
+    color: #193A5C !important;
+}
+
+/* Kartu materi */
+div[data-testid="stExpander"] {
+    background-color: #FFFDF8 !important;
+    border: 2px solid #138A86 !important;
+    border-radius: 14px !important;
+}
+
+/* Judul kartu */
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] summary p {
+    color: #193A5C !important;
+}
+
+/* Isi kartu */
+div[data-testid="stExpanderDetails"],
+div[data-testid="stExpanderDetails"] p {
+    color: #193A5C !important;
+    background-color: #FFFDF8 !important;
+}
+
+/* Warna teks input */
+.stTextInput input,
+.stTextArea textarea {
+    color: #193A5C !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Tulisan tombol */
+.stButton button,
+.stButton button p {
+    color: #FFFFFF !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 if n==0:
  st.subheader("🌟 Selamat datang, Pencerita Hebat!")
  st.write("Mari belajar memahami teks narasi dan menceritakan kembali cerita dengan runtut dan menarik.")
